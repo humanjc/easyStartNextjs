@@ -19,7 +19,13 @@ export default function Other() {
       <h1 className={styles.title}>Other page</h1>
       <p className="jsx-msg">이것은 다른 페이지입니다.</p>
       <div>
-        <Image src="/sample.jpg" width={200} height={200} alt="wait..." />
+        <Image
+          src="/sample.jpg"
+          width={200}
+          height={200}
+          alt="wait..."
+          loading="eager"
+        />
       </div>
       <div>
         <Link href="/">go back!!</Link>
