@@ -1,32 +1,18 @@
 "use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import styles from "./style.module.css";
-import JSXStyle from "styled-jsx/style";
+import { useSearchParams } from "next/navigation";
 
 export default function Other() {
+  const params = useSearchParams();
   return (
     <main>
-      <JSXStyle>
-        {`p.jsx-msg {
-          margin: 10px; 
-          text-align:center; 
-          color: red; 
-          font-weight: bold;
-        }`}
-      </JSXStyle>
-      <h1 className={styles.title}>Other page</h1>
-      <p className="jsx-msg">이것은 다른 페이지입니다.</p>
-      <div>
-        <Image
-          src="/sample.jpg"
-          width={200}
-          height={200}
-          alt="wait..."
-          loading="eager"
-        />
-      </div>
+      <h1 className="title">Other page</h1>
+      <p className="msg">폼이 전송됐습니다. 아래 데이터를 가져왔습니다.</p>
+      <ol>
+        <li className="msg">Name: {params.get("name")}</li>
+        <li className="msg">Mail: {params.get("mail")}</li>
+        <li className="msg">Age: {params.get("age")}</li>
+      </ol>
       <div>
         <Link href="/">go back!!</Link>
       </div>

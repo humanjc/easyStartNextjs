@@ -5,9 +5,10 @@ export default async function Home() {
   return (
     <main>
       <h1 className="title">Index page</h1>
-      <p className="msg">버튼을 클릭하세요.</p>
+      <p className="msg">※숫자를 입력하세요.</p>
       <div>
-        <form action={serverAction}>
+        <form className="form" action={serverAction}>
+          <input className="input" type="number" name="input" />
           <button className="btn">Click</button>
         </form>
       </div>
